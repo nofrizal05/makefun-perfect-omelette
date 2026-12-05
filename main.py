@@ -8,17 +8,15 @@ Stdlib only. Deterministic: the entry text is a fixed constant.
 
 import os
 
-TEXT = (
-    'One Pan, One Perfect Omelette' + "\n" +
-    '' + "\n" +
-    'For 1: 3 eggs, 1 tbsp milk, 20 g butter, 50 g grated cheese, 2 tbsp diced ham or mushrooms, salt, pepper, chives.' + "\n" +
-    '' + "\n" +
-    '1. Beat eggs with milk, salt and pepper until just mixed, 30 seconds. 2. Melt butter in a pan on medium-low until foaming, not brown. 3. Pour in eggs, stir slowly with a spatula for 1 minute until softly set. 4. Scatter cheese and filling over one half, cook 1 more minute. 5. Fold, slide onto a warm plate, rest 30 seconds.' + "\n" +
-    '' + "\n" +
-    'Variations: (a) spinach and feta with a pinch of nutmeg; (b) smoked salmon and cream cheese, no extra salt.' + "\n" +
-    '' + "\n" +
-    'Tips: 1. Never cook on high heat — rubber lives there. 2. Take it off just before it looks done; it finishes on the plate. 3. A warm plate keeps it golden, a cold one turns it grey.'
-)
+TEXT = """One Pan, One Perfect Omelette
+
+For 1: 3 eggs, 1 tbsp milk, 20 g butter, 50 g grated cheese, 2 tbsp diced ham or mushrooms, salt, pepper, chives.
+
+1. Beat eggs with milk, salt and pepper until just mixed, 30 seconds. 2. Melt butter in a pan on medium-low until foaming, not brown. 3. Pour in eggs, stir slowly with a spatula for 1 minute until softly set. 4. Scatter cheese and filling over one half, cook 1 more minute. 5. Fold, slide onto a warm plate, rest 30 seconds.
+
+Variations: (a) spinach and feta with a pinch of nutmeg; (b) smoked salmon and cream cheese, no extra salt.
+
+Tips: 1. Never cook on high heat — rubber lives there. 2. Take it off just before it looks done; it finishes on the plate. 3. A warm plate keeps it golden, a cold one turns it grey."""
 
 
 def validate_text(text: str) -> None:
@@ -52,9 +50,11 @@ def write_entry_file(text: str) -> None:
 
 
 def main() -> None:
-    validate_text(TEXT)
-    print(TEXT)
-    write_entry_file(TEXT)
+    # Normalise once: the gate counts the text as printed, so strip first.
+    text = TEXT.strip()
+    validate_text(text)
+    print(text)
+    write_entry_file(text)
 
 
 if __name__ == "__main__":
